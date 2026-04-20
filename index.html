@@ -615,11 +615,10 @@ function renderBlockSuggestions(id) {
 
 function getSuggestions(blockId, query) {
   let pool = [];
-  if (selectedType && selectedType !== 'Custom' && customExercises[selectedType])
+  if (selectedType && customExercises[selectedType])
     pool = [...customExercises[selectedType]];
-  if (customExercises.Custom) customExercises.Custom.forEach(e => { if (!pool.includes(e)) pool.push(e); });
-  const past = [...new Set(data.map(d => d.exercises?.map(ex => ex.name) || [d.exercise]).flat())];
-  past.forEach(e => { if (e && !pool.includes(e)) pool.push(e); });
+  if (selectedType !== 'Custom' && customExercises.Custom)
+    customExercises.Custom.forEach(e => { if (!pool.includes(e)) pool.push(e); });
   return query ? pool.filter(e => e.toLowerCase().includes(query)) : pool;
 }
 
